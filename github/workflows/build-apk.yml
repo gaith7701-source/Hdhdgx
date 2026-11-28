@@ -27,11 +27,8 @@ jobs:
       - name: Create signing key
         run: keytool -genkey -v -keystore app.keystore -alias studentkey -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=StudentResults"
 
-      - name: Restore packages cleanly
-        run: dotnet restore StudentResults.csproj -r net10.0-android --force
-
       - name: Build APK
-        run: dotnet publish StudentResults.csproj -f net10.0-android -c Release --no-restore -p:AndroidKeyStore=true -p:AndroidSigningKeyStore=app.keystore -p:AndroidSigningKeyAlias=studentkey -p:AndroidSigningKeyPass=123456 -p:AndroidSigningStorePass=123456
+        run: dotnet publish StudentResults.csproj -f net10.0-android -c Release -p:AndroidKeyStore=true -p:AndroidSigningKeyStore=app.keystore -p:AndroidSigningKeyAlias=studentkey -p:AndroidSigningKeyPass=123456 -p:AndroidSigningStorePass=123456
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
